@@ -45,7 +45,7 @@ async function run(b){
  const p=await pageOf(b,1440,900);
  await p.goto(url);
  await p.waitForSelector('#channelNumber[title*="01"]');
- assert.equal(await p.title(),'Paris libéré · Lofi Politique');
+ assert.equal(await p.title(),'Lofi Politique — L’histoire en face B');
  assert.equal(await p.evaluate(()=>window.played.length),0);
  await p.click('#guideBtn');
  assert.equal(await p.locator('.grid article').count(),23);
@@ -59,6 +59,7 @@ async function run(b){
  assert.equal(await p.locator('.grid article').count(),1);
  await p.click('#grid [data-tune="13"]');await loaded(p);
  assert.equal(await val(p,'trackTitle'),'We Choose to Go to the Moon');
+ assert.equal(await p.title(),'We Choose to Go to the Moon · Lofi Politique');
  await p.waitForFunction(()=>Number(document.getElementById('seek').value)>.32);
  await p.click('#play');
  const pause=await p.inputValue('#seek');await p.waitForTimeout(300);

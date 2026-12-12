@@ -7,6 +7,12 @@ const publicURL='https://kit-thomas-assistant.github.io/lofi-politique/';
 const url=process.env.URL||'http://127.0.0.1:4189/';
 const dossier=process.env.APERCUS;
 const engine=process.env.BROWSER||'chromium';
+const signature='Lofi Politique — L’histoire en face B';
+function verifierRobots(content){
+  const directives=new Set(content.toLowerCase().split(/[,\s]+/));
+  for(const name of ['noindex','nofollow','noimageindex'])assert.ok(directives.has(name),name);
+  for(const name of ['index','follow','all'])assert.ok(!directives.has(name),name);
+}
 (async()=>{
  const browser=await pw[engine].launch({headless:true,executablePath:engine==='webkit'?process.env.WEBKIT_PATH:process.env.CHROMIUM_PATH});
  try{
@@ -17,6 +23,8 @@ const engine=process.env.BROWSER||'chromium';
    const v=await p.evaluate(()=>Object.fromEntries(Array.from(document.querySelectorAll('head meta[content]'),m=>[m.getAttribute('property')||m.name,m.content])));
    assert.equal(v['og:url'],publicURL);
    assert.equal(v['og:type'],'website');
+   verifierRobots(v.robots);
+   assert.equal(v['og:title'],signature);
    assert.equal(v['og:title'],await p.title());
    assert.equal(v['og:title'],v['twitter:title']);
    assert.equal(v['og:description'],v.description);
@@ -54,7 +62,15 @@ const engine=process.env.BROWSER||'chromium';
   assert.match(await p.locator('#cabinet').evaluate(n=>getComputedStyle(n).backgroundImage),/set\.webp/);
   assert.ok(!calls.some(x=>x.endsWith('lofi-politique-ipster.jpg')),'Le lecteur ne doit pas télécharger la carte en plus de la scène.');
   assert.equal(await p.locator('#guideBtn').isVisible(),true);
+  assert.equal(await p.title(),signature);
+  verifierRobots(await p.locator('meta[name=robots]').getAttribute('content'));
   if(dossier)await p.screenshot({path:path.join(dossier,'avec-js.jpg'),quality:82});
   console.log('Salon interactif OK, sans téléchargement du JPEG supplémentaire.');
+  const credits=await p.locator('#about a[href="credits.html"]').getAttribute('href');
+  const response=await p.goto(new URL(credits,url).href);
+  assert.equal(response.status(),200);
+  verifierRobots(await p.locator('meta[name=robots]').getAttribute('content'));
+  assert.equal(await p.locator('main a[href*="#fr"],main a[href*="#us"]').count(),23);
+  console.log('Signature, crédits et exclusion des résultats de recherche OK.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

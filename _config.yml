@@ -1,0 +1,7 @@
+# Garder les documents de travail dans le dépôt. Les crédits sont servis par credits.html.
+exclude:
+  - README.md
+  - broken-refactor.html
+  - credits.txt
+  - production
+  - tests

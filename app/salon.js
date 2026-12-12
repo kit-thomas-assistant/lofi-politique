@@ -165,7 +165,8 @@ function tune(i,{start=false,history=true,first=false,delta=null}={}){
   if(history&&!first&&location.hash!=='#'+c.id){
     try{window.history.replaceState(null,'','#'+c.id)}catch{}
   }
-  document.title=c.title+' · Lofi Politique';
+  // À l’accueil, garder la signature du lien. Un titre sélectionné reste identifiable dans l’onglet.
+  if(!first||getIndex()>=0)document.title=c.title+' · Lofi Politique';
   $('digits').textContent=num(index);
   $('year').textContent=c.year;
   $('city').textContent=c.place;
