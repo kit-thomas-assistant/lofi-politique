@@ -5,16 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14101d">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Voyage en pixel art à travers 23 archives politiques françaises et américaines, sur une bande-son lo-fi originale.">
+  <meta name="description" content="Zappe avec Ipster entre 23 archives politiques françaises et américaines, en musique lo-fi et en pixel art.">
   <title>Lofi Politique — La télé des archives</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Lofi Politique">
+  <meta property="og:url" content="https://kit-thomas-assistant.github.io/lofi-politique/">
+  <meta property="og:title" content="Lofi Politique — La télé des archives">
+  <meta property="og:description" content="Zappe avec Ipster entre 23 archives politiques françaises et américaines, en musique lo-fi et en pixel art.">
+  <meta property="og:image" content="https://kit-thomas-assistant.github.io/lofi-politique/media/lofi-politique-ipster.jpg">
+  <meta property="og:image:secure_url" content="https://kit-thomas-assistant.github.io/lofi-politique/media/lofi-politique-ipster.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lofi Politique en pixel art. Sur l’écran d’une télé rétro, Ipster contemple Paris au coucher du soleil.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lofi Politique — La télé des archives">
+  <meta name="twitter:description" content="Zappe avec Ipster entre 23 archives politiques françaises et américaines, en musique lo-fi et en pixel art.">
+  <meta name="twitter:image" content="https://kit-thomas-assistant.github.io/lofi-politique/media/lofi-politique-ipster.jpg">
+  <meta name="twitter:image:alt" content="Lofi Politique en pixel art. Sur l’écran d’une télé rétro, Ipster contemple Paris au coucher du soleil.">
+  <link rel="image_src" href="https://kit-thomas-assistant.github.io/lofi-politique/media/lofi-politique-ipster.jpg">
   <link rel="icon" href="marque.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/decors/room.webp" as="image">
   <link rel="preload" href="media/decors/set.webp" as="image">
-  <link rel="stylesheet" href="salon.css">
+  <link rel="stylesheet" href="salon.css?v=2">
   <script type="module" src="app/salon.js"></script>
 </head>
 <body>
+  <noscript>
+    <figure class="poster">
+      <img src="media/lofi-politique-ipster.jpg" width="1200" height="630" alt="Lofi Politique en pixel art. Sur l’écran d’une télé rétro, Ipster contemple Paris au coucher du soleil.">
+      <figcaption>Active JavaScript pour écouter les morceaux et changer de chaîne.</figcaption>
+    </figure>
+  </noscript>
   <div id="room" aria-hidden="true"><div class="room-photo"></div><div class="lamp-lit"></div><div class="window-lit"></div><i class="steam"></i></div>
   <div class="studio">
     <header class="masthead">
@@ -34,11 +58,11 @@
       </div>
       <section id="receiver" aria-label="Le téléviseur">
         <div class="set-shadow"></div>
-        <img id="cabinet" src="media/decors/set.webp" alt="" fetchpriority="high" draggable="false">
+        <div id="cabinet" aria-hidden="true"></div>
         <div id="glass">
           <div class="glow-bg" aria-hidden="true"></div>
           <div class="picture" id="picture">
-            <img id="scene" alt="" draggable="false" fetchpriority="high">
+            <img id="scene" src="media/decors/fr01.webp" alt="Sur un balcon fleuri, Ipster regarde le soleil se coucher sur la Seine et Notre-Dame. Un drapeau tricolore flotte au vent." draggable="false" fetchpriority="high">
             <canvas id="effects" aria-hidden="true" width="836" height="470"></canvas>
             <div class="crt" aria-hidden="true"></div>
             <div class="signal" aria-hidden="true"></div>
@@ -178,6 +202,5 @@
       <a class="link-btn" href="credits.txt" target="_blank" rel="noopener">Sources et crédits <span data-icon="link"></span></a>
     </div>
   </dialog>
-  <noscript>Active JavaScript pour faire fonctionner la télévision et le lecteur audio.</noscript>
 </body>
 </html>

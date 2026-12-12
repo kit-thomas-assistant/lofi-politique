@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .header-link:hover,.shortcut-bar button:hover,.bare:hover{color:var(--honey)}
 #receiver{position:absolute;width:var(--tv);aspect-ratio:1.647;bottom:calc(100% - var(--floor));left:50%;transform:translateX(-50%);container-type:inline-size}
 .set-shadow{position:absolute;bottom:-2.2%;left:-6%;width:112%;height:12%;background:radial-gradient(ellipse farthest-side,#090612 0 53%,#110913bb 70%,transparent);pointer-events:none}
-#cabinet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1.7cqw 1.8cqw #090715aa);transition:filter .55s}
+#cabinet{position:absolute;inset:0;width:100%;height:100%;background:url(media/decors/set.webp) center / 100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 1.7cqw 1.8cqw #090715aa);transition:filter .55s}
 #glass{position:absolute;left:6.24%;top:10.2%;width:71.53%;height:78.05%;border-radius:8% / 11%;background:#100e17;overflow:hidden;isolation:isolate;touch-action:pan-y}
 .picture,#effects,#scene,.crt,.signal,#shade,#screenPlay,#osd,.standby{position:absolute;inset:0;width:100%;height:100%}
 .picture{pointer-events:none;overflow:hidden}
@@ -247,7 +247,10 @@ html:has(dialog[open]){overflow:hidden}
 .jumps time{margin-left:auto;font:400 22px/1 var(--pixel);color:var(--honey)}
 .detail-sources{display:flex;gap:13px;flex-wrap:wrap;padding-top:16px;border-top:1px solid #ffffff20}
 .track-facts{font-weight:650;font-size:15px;margin-bottom:8px;color:#ffc17e}
-.noscript,noscript{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:#151023}
+noscript .poster{position:fixed;inset:0;z-index:30;margin:0;display:grid;align-content:center;justify-items:center;gap:1rem;background:#151023;text-align:center;overflow:auto}
+noscript .poster img{display:block;width:min(100%,1200px);height:auto;max-height:75svh;object-fit:contain}
+noscript figcaption{padding:0 1rem;text-wrap:balance}
+body:has(noscript .poster) :is(#room,.studio){display:none}
 
 /* Mode tableau */
 body.wide{overflow:hidden;background:#070610}
